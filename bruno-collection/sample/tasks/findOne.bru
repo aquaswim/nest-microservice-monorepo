@@ -1,0 +1,20 @@
+meta {
+  name: findOne
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{gatewayUrl}}/tasks/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 11
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -2,6 +2,9 @@ import { ArgumentsHost, Catch, Logger } from '@nestjs/common';
 import { BaseRpcExceptionFilter, RpcException } from '@nestjs/microservices';
 import { Observable } from 'rxjs';
 import { MicroserviceResponseDto } from '@app/sharedlib/microservice-dto';
+import { APP_FILTER } from '@nestjs/core';
+import { AppErrorFiltersProviders } from '@app/sharedlib/microservice-filters/app-error.filter';
+import { TypeormErrorFiltersProviders } from '@app/sharedlib/microservice-filters/typeorm.filter';
 
 @Catch()
 export class AllExceptionsFilter extends BaseRpcExceptionFilter {
@@ -18,3 +21,12 @@ export class AllExceptionsFilter extends BaseRpcExceptionFilter {
 
 export * from './app-error.filter';
 export * from './typeorm.filter';
+
+export const MicroserviceFiltersProviders = [
+  {
+    provide: APP_FILTER,
+    useClass: AllExceptionsFilter,
+  },
+  ...AppErrorFiltersProviders,
+  ...TypeormErrorFiltersProviders,
+];
