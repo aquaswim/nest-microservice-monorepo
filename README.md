@@ -22,7 +22,7 @@ Monorepo Microservice Boilerplate built with nestjs 🐈
 
 1. start the backing service for local development `docker compose -f ./backing-service/docker-compose.yml up -d`
 2. sets up the environment variables in `.env` file from `.env.example`
-3. run `pnpm run start:dev`
+3. run all service with `pnpm run start:dev:all`
 
 ## Run tests
 
