@@ -15,7 +15,10 @@ export const TCPServiceBoot = (name: string, AppModule: any) => {
     const app = await NestFactory.createMicroservice<MicroserviceOptions>(
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       AppModule,
-      { transport: Transport.TCP, options: { port: getPort(name) } },
+      {
+        transport: Transport.TCP,
+        options: { host: '0.0.0.0', port: getPort(name) },
+      },
     );
 
     const l = new Logger('Service Boot');
