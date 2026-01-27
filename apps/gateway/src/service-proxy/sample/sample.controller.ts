@@ -2,7 +2,7 @@ import { All, Controller, Get, Post, Req, Res } from '@nestjs/common';
 import { ClientProxyFactory, Transport } from '@nestjs/microservices';
 import { ConfigService } from '@app/sharedlib/config';
 import { ExpressReq, ExpressResp } from '@app/sharedlib/microservice-dto';
-import { BaseProxyController } from '../../base-proxy.controller';
+import { BaseProxyController } from '../base-proxy.controller';
 
 @Controller('sample')
 export class SampleController extends BaseProxyController {

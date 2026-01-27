@@ -8,7 +8,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import { BaseProxyController } from '../../base-proxy.controller';
+import { BaseProxyController } from '../base-proxy.controller';
 import { ConfigService } from '@app/sharedlib/config';
 import { ClientProxyFactory, Transport } from '@nestjs/microservices';
 import { ExpressReq, ExpressResp } from '@app/sharedlib/microservice-dto';
