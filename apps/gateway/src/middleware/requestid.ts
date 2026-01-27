@@ -14,5 +14,6 @@ export function requestIdMiddleware(
 ) {
   const reqId = req.header(headerRequestId) || generateRequestId();
   res.header(headerRequestId, reqId);
+  req.headers[headerRequestId] = reqId;
   next();
 }
