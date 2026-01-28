@@ -3,8 +3,10 @@ import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { InternalError, ValidationError } from '@app/sharedlib/errors';
 import { ExpressReq } from '@app/sharedlib/microservice-dto/express';
+import { HeaderRequestId } from '@app/sharedlib/constants';
 
 export interface IMicroserviceRequestDto<TBody = unknown> {
+  reqId?: string;
   url: string;
   params: Record<string, string>;
   body: TBody;
@@ -26,6 +28,7 @@ export class MicroserviceRequestDto<TBody = unknown>
     public body: TBody,
     public query: unknown,
     public session: unknown,
+    public reqId?: string,
   ) {}
 
   static fromExpress(req: ExpressReq): MicroserviceRequestDto {
@@ -35,6 +38,7 @@ export class MicroserviceRequestDto<TBody = unknown>
       req.body,
       req.query,
       req.session,
+      req.headers[HeaderRequestId] as string,
     );
   }
 

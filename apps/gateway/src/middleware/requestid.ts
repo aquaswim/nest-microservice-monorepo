@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { randomUUID } from 'crypto';
-
-const headerRequestId = 'X-Request-Id';
+import { HeaderRequestId } from '@app/sharedlib/constants';
 
 function generateRequestId() {
   return randomUUID();
@@ -12,8 +11,9 @@ export function requestIdMiddleware(
   res: Response,
   next: NextFunction,
 ) {
-  const reqId = req.header(headerRequestId) || generateRequestId();
-  res.header(headerRequestId, reqId);
-  req.headers[headerRequestId] = reqId;
+  const reqId = req.header(HeaderRequestId) || generateRequestId();
+  res.header(HeaderRequestId, reqId);
+  req.headers[HeaderRequestId] = reqId;
+  req.id = reqId;
   next();
 }
