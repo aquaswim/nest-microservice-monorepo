@@ -10,6 +10,24 @@
   "monorepo": true,
   "root": "apps/gateway",
   "projects": {
+    "context-logger": {
+      "type": "library",
+      "root": "libs/context-logger",
+      "entryFile": "index",
+      "sourceRoot": "libs/context-logger/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/context-logger/tsconfig.lib.json"
+      }
+    },
+    "db": {
+      "type": "library",
+      "root": "libs/db",
+      "entryFile": "index",
+      "sourceRoot": "libs/db/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/db/tsconfig.lib.json"
+      }
+    },
     "gateway": {
       "type": "application",
       "root": "apps/gateway",
@@ -35,15 +53,6 @@
       "sourceRoot": "libs/sharedlib/src",
       "compilerOptions": {
         "tsConfigPath": "libs/sharedlib/tsconfig.lib.json"
-      }
-    },
-    "db": {
-      "type": "library",
-      "root": "libs/db",
-      "entryFile": "index",
-      "sourceRoot": "libs/db/src",
-      "compilerOptions": {
-        "tsConfigPath": "libs/db/tsconfig.lib.json"
       }
     }
   }

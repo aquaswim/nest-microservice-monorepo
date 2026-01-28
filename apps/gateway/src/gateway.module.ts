@@ -6,6 +6,7 @@ import { ConfigModule } from '@app/sharedlib/config';
 import { ForbiddenFilter } from './forbidden.filter';
 import { HealthCheckController } from './health-check/health-check.controller';
 import { ServiceProxyModule } from './service-proxy/service-proxy.module';
+import { ContextLoggerModule } from '@app/context-logger';
 
 @Module({
   providers: [
@@ -19,6 +20,7 @@ import { ServiceProxyModule } from './service-proxy/service-proxy.module';
     },
   ],
   imports: [
+    ContextLoggerModule.forRoot(),
     SharedlibModule,
     ConfigModule.forRoot({ prefix: 'GATEWAY', global: true }),
     ServiceProxyModule,

@@ -9,10 +9,12 @@ import { MicroserviceFiltersProviders } from '@app/sharedlib/microservice-filter
 import { DbModule } from '@app/db';
 import { TasksModule } from './tasks/tasks.module';
 import { AuthModule } from './auth/auth.module';
+import { ContextLoggerModule } from '@app/context-logger';
 
 @Module({
   imports: [
     SharedlibModule,
+    ContextLoggerModule.forRoot(),
     ConfigModule.forRoot({ prefix: 'SAMPLE', global: true }),
     DbModule.forRoot(),
     MathModule,

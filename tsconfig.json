@@ -18,17 +18,23 @@
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@app/sharedlib": [
-        "libs/sharedlib/src"
+      "@app/context-logger": [
+        "libs/context-logger/src"
       ],
-      "@app/sharedlib/*": [
-        "libs/sharedlib/src/*"
+      "@app/context-logger/*": [
+        "libs/context-logger/src/*"
       ],
       "@app/db": [
         "libs/db/src"
       ],
       "@app/db/*": [
         "libs/db/src/*"
+      ],
+      "@app/sharedlib": [
+        "libs/sharedlib/src"
+      ],
+      "@app/sharedlib/*": [
+        "libs/sharedlib/src/*"
       ]
     }
   }

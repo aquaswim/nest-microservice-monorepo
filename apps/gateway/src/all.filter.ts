@@ -1,4 +1,4 @@
-import { ArgumentsHost, Catch, HttpException, Logger } from '@nestjs/common';
+import { ArgumentsHost, Catch, HttpException } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import {
   IMicroserviceResponseDto,
@@ -7,26 +7,28 @@ import {
 
 @Catch()
 export class AllFilter extends BaseExceptionFilter {
-  log = new Logger(this.constructor.name);
+  constructor() {
+    super();
+  }
 
   catch(exception: unknown, host: ArgumentsHost) {
     // const httpArgs = host.switchToHttp();
-    this.log.debug('exception', exception);
+    // this.logger.debug('exception', exception);
 
     let formattedException: IMicroserviceResponseDto;
 
     if ((exception as IMicroserviceResponseDto).MicroserviceResponseDto) {
-      this.log.error('MicroserviceResponseDto', exception);
+      // this.logger.error('MicroserviceResponseDto', exception);
       formattedException = exception as IMicroserviceResponseDto;
     } else if (exception instanceof HttpException) {
-      this.log.error('HttpException', exception);
+      // this.logger.error('HttpException', exception);
       formattedException = new MicroserviceResponseDto(
         { cause: exception.cause },
         exception.getStatus(),
         exception.message,
       );
     } else {
-      this.log.error('UnknownError', exception);
+      // this.logger.error('UnknownError', exception);
       formattedException = new MicroserviceResponseDto(
         undefined,
         502,

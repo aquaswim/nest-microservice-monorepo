@@ -86,8 +86,9 @@
       "<rootDir>/libs/"
     ],
     "moduleNameMapper": {
-      "^@app/sharedlib(|/.*)$": "<rootDir>/libs/sharedlib/src/$1",
-      "^@app/db(|/.*)$": "<rootDir>/libs/db/src/$1"
+      "^@app/context-logger(|/.*)$": "<rootDir>/libs/context-logger/src/$1",
+      "^@app/db(|/.*)$": "<rootDir>/libs/db/src/$1",
+      "^@app/sharedlib(|/.*)$": "<rootDir>/libs/sharedlib/src/$1"
     }
   },
   "packageManager": "pnpm@10.23.0"
