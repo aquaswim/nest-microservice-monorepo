@@ -2,6 +2,7 @@ import {
   Controller,
   Delete,
   Get,
+  Inject,
   Patch,
   Post,
   Req,
@@ -9,24 +10,16 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { BaseProxyController } from '../base-proxy.controller';
-import { ConfigService } from '@app/sharedlib/config';
-import { ClientProxyFactory, Transport } from '@nestjs/microservices';
 import { ExpressReq, ExpressResp } from '@app/sharedlib/microservice-dto';
 import { SampleAuthGuard } from '../../sample-auth.guard';
+import { ClientProxy } from '@nestjs/microservices';
+import { SAMPLE_SVC_CLIENT } from '../service-names';
 
 @Controller('tasks')
 @UseGuards(SampleAuthGuard)
 export class SampleTaskResourceController extends BaseProxyController {
-  constructor(config: ConfigService) {
-    super(
-      ClientProxyFactory.create({
-        transport: Transport.TCP,
-        options: {
-          host: config.get<string>('SAMPLE_SERVICE_HOST', 'localhost'),
-          port: config.get<number>('SAMPLE_SERVICE_PORT', 3001),
-        },
-      }),
-    );
+  constructor(@Inject(SAMPLE_SVC_CLIENT) client: ClientProxy) {
+    super(client);
   }
 
   @Post()
